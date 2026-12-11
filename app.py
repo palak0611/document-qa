@@ -2,6 +2,11 @@ import streamlit as st
 
 from rag.chunker import split_into_chunks
 from rag.pdf_reader import read_pdf
+from rag.vector_store import build_index, load_model
+
+@st.cache_resource
+def get_model():
+    return load_model()
 
 st.title("AI Document Question-Answering")
 
@@ -21,5 +26,11 @@ for file in files:
     st.success(f"{file.name}: {len(pages)} pages, {len(chunks)} chunks")
 
 if all_chunks:
-    with st.expander("Preview first chunk"):
-        st.write(all_chunks[0]["text"])
+    key = tuple(file.file_id for file in files)
+
+    if st.session_state.get("index_key") != key:
+        with st.spinner("Creating embeddings..."):
+            st.session_state.collection = build_index(get_model(), all_chunks)
+        st.session_state.index_key = key
+
+    st.success(f"Stored {st.session_state.collection.count()} chunks")
