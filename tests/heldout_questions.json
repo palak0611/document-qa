@@ -1,0 +1,12 @@
+[
+  {"question": "What is the mean training error in the student marks example?", "page": 19},
+  {"question": "Why does Model A beat Model B in the house price comparison?", "page": 21},
+  {"question": "What equation fits the study hours and marks data in the least square example?", "page": 16},
+  {"question": "Which technique stops training when validation error starts increasing?", "page": 34},
+  {"question": "What example is given for multiple linear regression?", "page": 10},
+  {"question": "What are the steps of the Least Square Method?", "page": 15},
+  {"question": "What is a support vector machine?", "page": null},
+  {"question": "What dropout rate is recommended for neural networks?", "page": null},
+  {"question": "What is the Huber loss?", "page": null},
+  {"question": "What is the formula for adjusted R-squared?", "page": null}
+]

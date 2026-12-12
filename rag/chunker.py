@@ -1,4 +1,4 @@
-def split_into_chunks(pages, chunk_size=150, overlap=30):
+def split_into_chunks(pages, chunk_size=100, overlap=20):
     chunks = []
     step = chunk_size - overlap
 

@@ -18,7 +18,7 @@ with st.sidebar:
     st.header("Settings")
     files = st.file_uploader("Upload PDF files", type="pdf", accept_multiple_files=True)
     top_k = st.slider("Passages to retrieve", 1, 8, 4)
-    min_score = st.slider("Minimum similarity", 0.0, 1.0, 0.30, 0.05)
+    min_score = st.slider("Minimum similarity", 0.0, 1.0, 0.40, 0.05)
 
 if not files:
     st.info("Upload one or more PDFs in the sidebar to begin.")
