@@ -5,7 +5,7 @@ from google import genai
 
 load_dotenv()
 
-MODEL_NAME = "gemini-2.5-flash"  # if this fails, check the current model names in Google AI Studio
+MODEL_NAME = "gemini-3.5-flash-lite"  # if this fails, check the current model names in Google AI Studio
 
 def generate_answer(question, matches):
     context = "\n\n".join(
