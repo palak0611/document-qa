@@ -3,6 +3,7 @@ import streamlit as st
 from rag.chunker import split_into_chunks
 from rag.pdf_reader import read_pdf
 from rag.vector_store import build_index, load_model, search
+from rag.generator import generate_answer
 
 @st.cache_resource
 def get_model():
@@ -39,8 +40,17 @@ if "collection" in st.session_state and all_chunks:
 
     if question:
         matches = search(get_model(), st.session_state.collection, question)
-        st.subheader("Most relevant passages")
-        for m in matches:
-            st.markdown(f"**{m['file']}, page {m['page']}** (similarity {m['score']})")
-            st.write(m["text"])
-            st.divider()
+
+        with st.spinner("Writing answer..."):
+            try:
+                answer = generate_answer(question, matches)
+                st.subheader("Answer")
+                st.write(answer)
+            except Exception as error:
+                st.error(f"Could not generate an answer: {error}")
+
+        with st.expander("Sources"):
+            for i, m in enumerate(matches, start=1):
+                st.markdown(f"**Source {i}: {m['file']}, page {m['page']}** (similarity {m['score']})")
+                st.write(m["text"])
+                st.divider()
