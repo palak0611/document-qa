@@ -2,7 +2,7 @@ import streamlit as st
 
 from rag.chunker import split_into_chunks
 from rag.pdf_reader import read_pdf
-from rag.vector_store import build_index, load_model
+from rag.vector_store import build_index, load_model, search
 
 @st.cache_resource
 def get_model():
@@ -34,3 +34,13 @@ if all_chunks:
         st.session_state.index_key = key
 
     st.success(f"Stored {st.session_state.collection.count()} chunks")
+if "collection" in st.session_state and all_chunks:
+    question = st.text_input("Ask a question about your documents")
+
+    if question:
+        matches = search(get_model(), st.session_state.collection, question)
+        st.subheader("Most relevant passages")
+        for m in matches:
+            st.markdown(f"**{m['file']}, page {m['page']}** (similarity {m['score']})")
+            st.write(m["text"])
+            st.divider()
